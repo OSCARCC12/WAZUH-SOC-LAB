@@ -1,4 +1,4 @@
-SOC Home Lab — Wazuh SIEM + Attack Simulation Environment
+SOC Home Lab: Wazuh SIEM + Attack Simulation Environment
 
 📌 Overview
 
