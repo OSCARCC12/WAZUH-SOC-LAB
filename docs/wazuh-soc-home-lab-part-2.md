@@ -57,11 +57,19 @@ In the Wazuh dashboard's **Endpoints** view, I confirmed that both agents were a
 | 001 | `Oscar-Windows` | Windows 11 Pro | Active |
 | 002 | `Oscar-Linux` | Ubuntu 24.04 LTS | Active |
 
+![Wazuh endpoints showing active Windows and Linux agents](Screenshot%202026-12-07%20121457.png)
+
+*The Endpoints page shows Oscar-Windows and Oscar-Linux as active agents.*
+
 ## 3. Verify initial archive events
 
 Before configuring Sysmon, I checked basic event flow. In **Discover**, I selected the `wazuh-archives-*` index pattern and filtered on `agent.name: Oscar-Windows`. Windows system events and Security Configuration Assessment (SCA) policy scan events were visible.
 
 This confirms the endpoint is sending data to the manager and gives a baseline to compare against after adding Sysmon.
+
+![Initial Windows archive events in Wazuh Discover](Screenshot%202026-12-07%20121501.png)
+
+*Initial archive events for Oscar-Windows in the wazuh-archives index.*
 
 ## 4. Install Sysmon and forward Windows telemetry
 
@@ -74,6 +82,10 @@ Standard Windows event logs do not always provide the process-level detail I wan
 ```
 
 Use a trusted, reviewed Sysmon configuration appropriate to your environment.
+
+![Sysmon installed and running in Windows](Screenshot%202026-12-07%20121505.png)
+
+*Sysmon installs, loads the configuration, starts the SysmonDrv driver, and begins monitoring.*
 
 ### Configure the Wazuh agent to collect the Sysmon channel
 
@@ -95,11 +107,33 @@ NET START Wazuh
 
 In the dashboard, I searched for Sysmon events while filtering on `agent.name: Oscar-Windows`. Process execution details then appeared in the event stream.
 
+![Windows Sysmon process telemetry in Wazuh Discover](Screenshot%202026-12-07%20121514.png)
+
+*Expanded Windows Sysmon event data, including process and parent-process details.*
+
 ## 5. Add Sysmon for Linux
 
 I also set up Sysmon for Linux on the Ubuntu endpoint. In this lab, its events were made available through journald/syslog, which the Wazuh agent collects. Filtering the `wazuh-archives-*` data for `agent.name: Oscar-Linux` and searching for Sysmon confirmed that Linux process and system events were arriving.
 
 > This section records the observed result from my setup. Installation and event-forwarding steps can differ by Linux distribution and Sysmon for Linux version; consult the upstream project and Wazuh documentation for the exact procedure for your system.
+
+![Linux Sysmon logs in Wazuh Discover](Screenshot%202026-12-07%20121522.png)
+
+*Sysmon events collected from the Ubuntu agent and indexed in Wazuh Discover.*
+
+## Agent installation evidence
+
+The following screenshots document package installation and agent service startup on the two endpoints.
+
+![Windows Wazuh agent installation and service startup](Screenshot%202026-12-07%20121529.png)
+
+![Ubuntu Wazuh agent package installation](Screenshot%202026-12-07%20121534.png)
+
+Additional dashboard and event screenshots:
+
+- [Wazuh archive event view](Screenshot%202026-12-07%20121003.png)
+- [Wazuh agent dashboard view](Screenshot%202026-12-07%20121013.png)
+- [Wazuh telemetry details](Screenshot%202026-12-07%20121022.png)
 
 ## Final thoughts
 
