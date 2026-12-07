@@ -1,51 +1,38 @@
-SOC Home Lab: Wazuh SIEM + Attack Simulation Environment
+# SOC Home Lab: Wazuh SIEM + Attack Simulation Environment
 
-📌 Overview
+## Overview
 
-This repository documents my personal Security Operations Center (SOC) Home Lab, built to simulate real‑world cyber attacks, generate security telemetry, and practice detection engineering using:
+This repository documents my personal Security Operations Center (SOC) home lab, built to simulate real-world cyber attacks, generate security telemetry, and practice detection engineering using:
 
-Wazuh SIEM
+- Wazuh SIEM
+- Windows 11 monitored endpoint
+- Kali Linux attacker machine
+- Metasploitable2 vulnerable target
+- Ubuntu Server
+- VMware Workstation
 
-  Windows 11 monitored endpoint
-  Kali Linux attacker machine
-  Metasploitable2 vulnerable target
-  Ubuntu Server
-  VMware Workstation
+This lab is designed to replicate the workflow of a SOC analyst: monitoring, detecting, analyzing, and responding to security events.
 
-This lab is designed to replicate the workflow of a real SOC analyst: monitoring, detecting, analyzing, and responding to security events.
+## Lab articles
 
-🏗 Architecture
+1. [Building a SOC Home Lab: Deploying Wazuh & Enabling Archive Logs](docs/wazuh-soc-home-lab-part-1.md) — deploy the Wazuh manager on Ubuntu Server, enable JSON archive logs, and verify raw telemetry in Discover.
 
-Below is the high‑level architecture of the lab environment.
+## Architecture
 
-Core Components
+Below is the high-level architecture of the lab environment.
 
-  Wazuh Manager + Dashboard
-  SIEM, FIM, SCA, MITRE ATT&CK
-  Central log collection and analysis
-  Web UI for monitoring
+![Wazuh SOC lab architecture](Architecture.png)
 
-Windows 11 Endpoint
+### Core components
 
-  Wazuh agent installed
-  Sysmon for advanced telemetry
-  Primary monitored workstation
-  Windows monitoring details
+- **Wazuh Manager + Dashboard:** SIEM, file integrity monitoring (FIM), security configuration assessment (SCA), MITRE ATT&CK, centralized log collection and analysis, and web UI for monitoring.
+- **Windows 11 endpoint:** Wazuh agent installed, with Sysmon for advanced telemetry; primary monitored workstation.
+- **Kali Linux (attacker):** used in the isolated lab to generate test activity and security telemetry.
+- **Metasploitable2 (victim):** intentionally vulnerable target for controlled lab exercises.
+- **Ubuntu Server:** hosts the Wazuh manager and can optionally be monitored as a separate host.
 
-Kali Linux (Attacker)
+## Part 1: Deploy Wazuh and enable archive logs
 
-  Used for scanning, exploitation, brute force, and red‑team activity
-  Kali role
+The full walkthrough is in [Building a SOC Home Lab: Deploying Wazuh & Enabling Archive Logs](docs/wazuh-soc-home-lab-part-1.md).
 
-Metasploitable2 (Victim)
-
-  Vulnerable target system
-  Used to simulate real‑world attacks
-  Metasploitable2 role
-
-Ubuntu Server
-
-  Optional monitored host
-  Can run services (web server, SSH, etc.)
-  Ubuntu role
-    
+The first part sets up Wazuh on an Ubuntu Server 24.04 LTS virtual machine, enables raw JSON archive logging, configures Filebeat to forward archive events, and verifies that the `wazuh-archives*` index is available in Discover.
